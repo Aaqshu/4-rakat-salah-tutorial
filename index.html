@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>4 Rakat Salah – Complete 3D Hanafi Tutorial</title>
+    <link rel="stylesheet" href="/src/styles.css" />
+  </head>
+  <body>
+    <div id="app">
+      <!-- 3D Viewport -->
+      <main class="stage">
+        <canvas id="scene-canvas"></canvas>
+
+        <!-- Top Header & Rakat Navigation -->
+        <header class="top-bar">
+          <div class="brand">
+            <span class="brand-badge">HANAFI FIQH • SOUTH ASIA</span>
+            <h1>4 Rakat Fard Salah (Zuhr Example)</h1>
+          </div>
+
+          <nav class="rakat-nav" id="rakat-nav" aria-label="Rakat Sections"></nav>
+        </header>
+
+        <!-- Floating Posture Cue Banner (Tasbih 1/3, Tashahhud finger cue, etc.) -->
+        <div class="cue-banner hidden" id="cue-banner"></div>
+
+        <!-- Bottom Camera & Playback Controls -->
+        <footer class="bottom-dock">
+          <div class="camera-strip" id="camera-strip"></div>
+
+          <div class="transport-bar">
+            <div class="transport-buttons">
+              <button id="btn-prev" class="btn-icon" title="Previous Step (Left Arrow)">◀ Prev</button>
+              <button id="btn-play" class="btn-primary" title="Play / Pause Tutorial (Space)">▶ Play</button>
+              <button id="btn-next" class="btn-icon" title="Next Step (Right Arrow)">Next ▶</button>
+            </div>
+
+            <div class="progress-wrap">
+              <div class="progress-meta">
+                <span id="step-counter">Step 1 / 33</span>
+                <span id="timer-label">0s / 8s</span>
+              </div>
+              <input id="step-scrubber" type="range" min="0" max="32" value="0" />
+            </div>
+
+            <div class="speed-controls">
+              <label for="speed-select">Speed</label>
+              <select id="speed-select">
+                <option value="0.5">0.5x (Slow)</option>
+                <option value="0.75">0.75x</option>
+                <option value="1" selected>1.0x</option>
+                <option value="1.25">1.25x</option>
+              </select>
+              <button id="btn-qibla-guide" class="btn-toggle" title="Show Qibla alignment arrow on mat">
+                Qibla Guide
+              </button>
+            </div>
+          </div>
+        </footer>
+      </main>
+
+      <!-- Right Educational Panel -->
+      <aside class="sidebar" id="sidebar">
+        <div class="step-header">
+          <span class="step-pill" id="step-label">Introduction</span>
+          <h2 id="step-title">HOW TO PERFORM 4 RAKAT SALAH</h2>
+          <p class="subtitle" id="step-subtitle"></p>
+        </div>
+
+        <div class="panel-scroll">
+          <!-- Posture Guidance -->
+          <section class="card">
+            <div class="card-head">
+              <h3>Posture & Movement</h3>
+              <button id="btn-toggle-urdu" class="btn-mini active">Roman Urdu: ON</button>
+            </div>
+            <p id="step-instruction" class="instruction-text"></p>
+            <p id="step-urdu" class="urdu-text"></p>
+          </section>
+
+          <!-- Checklist (Intro Prerequisites / Final Recap) -->
+          <section class="card hidden" id="checklist-card">
+            <h3 id="checklist-heading">Key Points</h3>
+            <ul id="checklist-list" class="checklist"></ul>
+          </section>
+
+          <!-- Arabic Recitation & Transliteration -->
+          <section class="card hidden" id="recitation-card">
+            <div class="card-head">
+              <h3>Arabic Recitation & Meaning</h3>
+              <span class="verified-note">Verified Script</span>
+            </div>
+            <div id="recitation-list" class="recitation-list"></div>
+          </section>
+
+          <!-- Verified Audio & Narration Settings -->
+          <section class="card audio-card">
+            <div class="card-head">
+              <h3>Audio & Narration</h3>
+              <span class="audio-status" id="audio-status">No audio attached</span>
+            </div>
+            <p class="audio-disclaimer">
+              Arabic recitation is never AI-synthesized. Attach verified human MP3/WAV recitation audio for this step if desired.
+            </p>
+            <div class="audio-actions">
+              <label class="btn-upload">
+                Attach Verified Audio
+                <input id="audio-file-input" type="file" accept="audio/*" hidden />
+              </label>
+              <button id="btn-english-tts" class="btn-mini">English Voiceover: OFF</button>
+            </div>
+          </section>
+        </div>
+      </aside>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
